@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dice Guessing Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .game {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-bottom: 15px;
+    }
+
+    .dice {
+        font-size: 80px;
+        margin: 20px 0;
+    }
+
+    select, button {
+        padding: 8px;
+        font-size: 16px;
+        margin: 10px 0;
+        width: 100%;
+    }
+
+    button {
+        background: #2DBE60;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:disabled {
+        background: #aaa;
+    }
+
+    .result {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .score {
+        margin-top: 10px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="game">
+    <h2>🎲 Dice Guess Game</h2>
+
+    <label>Guess the dice number (1–6)</label>
+    <select id="guess">
+        <option value="">Select</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+    </select>
+
+    <div class="dice" id="dice">🎲</div>
+
+    <button id="rollBtn">Roll Dice</button>
+
+    <div class="result" id="result"></div>
+    <div class="score">Score: <span id="score">0</span></div>
+</div>
+
+<script>
+    const diceFaces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+    let score = 0;
+    let rollingInterval;
+
+    document.getElementById("rollBtn").addEventListener("click", rollDice);
+
+    function rollDice() {
+        const guess = document.getElementById("guess").value;
+        const resultEl = document.getElementById("result");
+        const diceEl = document.getElementById("dice");
+
+        if (guess === "") {
+            alert("Please select a number!");
+            return;
+        }
+
+        resultEl.textContent = "";
+        document.getElementById("rollBtn").disabled = true;
+
+        // Rolling animation
+        rollingInterval = setInterval(() => {
+            const randomFace = Math.floor(Math.random() * 6);
+            diceEl.textContent = diceFaces[randomFace];
+        }, 100);
+
+        // Stop rolling after 1 second
+        setTimeout(() => {
+            clearInterval(rollingInterval);
+
+            const diceNumber = Math.floor(Math.random() * 6) + 1;
+            diceEl.textContent = diceFaces[diceNumber - 1];
+
+            if (parseInt(guess) === diceNumber) {
+                score++;
+                resultEl.textContent = "🎉 Correct Guess!";
+                resultEl.style.color = "green";
+            } else {
+                resultEl.textContent = "❌ Wrong! Dice was " + diceNumber;
+                resultEl.style.color = "red";
+            }
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("rollBtn").disabled = false;
+
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
